@@ -1,0 +1,190 @@
+.landing-page {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: revealUp 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes revealUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #1f3b8a, #2563eb, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 20px 45px -25px rgba(15, 23, 42, 0.6);
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -70px;
+  top: -70px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.17);
+  filter: blur(2px);
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.hero-section h1 {
+  margin: 1rem 0 0.75rem;
+  font-size: clamp(1.75rem, 4vw, 2.7rem);
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.hero-description {
+  max-width: 680px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.advantages-section h2,
+.form-section h2 {
+  margin-bottom: 1rem;
+}
+
+.advantages-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.advantage-card {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+  border-radius: 1rem;
+  border: 1px solid #dbe4ff;
+  padding: 1.1rem;
+  background-color: #ffffff;
+  box-shadow: 0 12px 24px -22px rgba(15, 23, 42, 0.45);
+}
+
+.advantage-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px -22px rgba(15, 23, 42, 0.5);
+}
+
+.advantage-card h3 {
+  margin: 0 0 0.5rem;
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+.registration-form {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.2rem;
+  border-radius: 1rem;
+  border: 1px solid #dbe4ff;
+  background-color: #ffffff;
+  box-shadow: 0 18px 35px -28px rgba(30, 64, 175, 0.35);
+}
+
+.registration-form label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.registration-form input,
+.registration-form select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.7rem;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+}
+
+.field-error {
+  margin-top: -0.25rem;
+  color: #b91c1c;
+  font-size: 0.87rem;
+}
+
+.registration-form input:focus,
+.registration-form select:focus {
+  outline: 3px solid rgba(37, 99, 235, 0.2);
+  border-color: #2563eb;
+}
+
+.registration-form button {
+  border: 0;
+  border-radius: 0.7rem;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  color: #ffffff;
+  background: #1d4ed8;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+
+.registration-form button:hover {
+  background: #1e40af;
+  transform: translateY(-1px);
+}
+
+.registration-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+}
+
+.success-message {
+  margin-top: 0.9rem;
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 0.7rem;
+  padding: 0.7rem 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .advantages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-section {
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .advantage-card,
+  .registration-form button {
+    animation: none;
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
